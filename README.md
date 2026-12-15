@@ -12,8 +12,8 @@ Minimal YouTube tweak bundle with optional tweaks. Perfect for YouTube Premium s
 
 ### Optional tweaks (enabled by default, configurable in Settings)
 - **[iSponsorBlock](https://github.com/JeffreyCA/iSponsorBlock)** - skips sponsor segments via the [SponsorBlock API](https://sponsor.ajay.app).
-- **[Return YouTube Dislikes](https://github.com/PoomSmart/Return-YouTube-Dislikes)** - restores the dislike count.
-- **[YouSpeed](https://github.com/PoomSmart/YouSpeed)** - adds a streaming speed overlay to the video player.
+- **[Return YouTube Dislikes](https://github.com/JeffreyCA/Return-YouTube-Dislikes)** - restores the dislike count.
+- **[YouSpeed](https://github.com/PoomSmart/YouSpeed)** - adds playback speed controls to the video player.
 
 ## Install
 
