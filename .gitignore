@@ -1,5 +1,7 @@
 ._*
 *.deb
+*.ipa
+/packages/*_dSYMs.zip
 .debmake
 _
 obj

@@ -12,8 +12,8 @@ Minimal YouTube tweak bundle with optional tweaks. Perfect for YouTube Premium s
 
 ### Optional tweaks (enabled by default, configurable in Settings)
 - **[iSponsorBlock](https://github.com/JeffreyCA/iSponsorBlock)** - skips sponsor segments via the [SponsorBlock API](https://sponsor.ajay.app).
-- **[Return YouTube Dislikes](https://github.com/PoomSmart/Return-YouTube-Dislikes)** - restores the dislike count.
-- **[YouSpeed](https://github.com/PoomSmart/YouSpeed)** - adds a streaming speed overlay to the video player.
+- **[Return YouTube Dislikes](https://github.com/JeffreyCA/Return-YouTube-Dislikes)** - restores the dislike count.
+- **[YouSpeed](https://github.com/PoomSmart/YouSpeed)** - adds playback speed controls to the video player.
 
 ## Install
 
@@ -66,6 +66,22 @@ Use the `.ipa` from a release (produced by the `Build and release tweaked IPA` w
 </details>
 
 ## Building locally
+
+### IPA (macOS)
+
+Install Xcode and [Theos](https://theos.dev/docs/installation-macos), set `THEOS`, and put the [iOS 16.5 SDK](https://github.com/theos/sdks/tree/master/iPhoneOS16.5.sdk) in `$THEOS/sdks/`. The script uses `cyan` if installed, otherwise it runs a pinned version through `uv`.
+
+```bash
+brew install make ldid uv
+git submodule update --init
+python3 build-ipa.py /path/to/decrypted/YouTube.ipa
+```
+
+The IPA and matching dSYMs ZIP are written to `packages/`, named by YTMinimal and YouTube version. Rebuilding the same versions replaces both files. The original IPA is left untouched.
+
+To omit a tweak, set its flag before the command, for example `ENABLE_ISPONSORBLOCK=0 python3 build-ipa.py YouTube.ipa`.
+
+### Deb
 
 ```bash
 make package FINALPACKAGE=1
