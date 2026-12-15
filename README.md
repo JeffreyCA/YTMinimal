@@ -67,6 +67,22 @@ Use the `.ipa` from a release (produced by the `Build and release tweaked IPA` w
 
 ## Building locally
 
+### IPA (macOS)
+
+Install Xcode and [Theos](https://theos.dev/docs/installation-macos), set `THEOS`, and put the [iOS 16.5 SDK](https://github.com/theos/sdks/tree/master/iPhoneOS16.5.sdk) in `$THEOS/sdks/`. The script uses `cyan` if installed, otherwise it runs a pinned version through `uv`.
+
+```bash
+brew install make ldid uv
+git submodule update --init
+python3 build-ipa.py /path/to/decrypted/YouTube.ipa
+```
+
+The IPA and matching dSYMs ZIP are written to `packages/`, named by YTMinimal and YouTube version. Rebuilding the same versions replaces both files. The original IPA is left untouched.
+
+To omit a tweak, set its flag before the command, for example `ENABLE_ISPONSORBLOCK=0 python3 build-ipa.py YouTube.ipa`.
+
+### Deb
+
 ```bash
 make package FINALPACKAGE=1
 ```
